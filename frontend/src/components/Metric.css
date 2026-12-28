@@ -1,0 +1,135 @@
+/* The numbers: flat posters with thick black rules. The only things in the collage without gloss or paper. */
+.metric {
+  --flat: #ffffff;
+  --on-flat: var(--black);
+  --second: var(--black); /* of the pattern */
+  display: grid;
+  min-width: 0;
+  background: var(--flat);
+  color: var(--on-flat);
+}
+.metric > * {
+  margin: 0;
+}
+
+.metric[data-tone="lime"] {
+  --flat: var(--lime);
+}
+.metric[data-tone="pink"] {
+  --flat: #ff5aa5;
+}
+.metric[data-tone="tangerine"] {
+  --flat: var(--tangerine);
+}
+.metric[data-tone="cobalt"] {
+  --flat: var(--cobalt);
+  --on-flat: #ffffff;
+  --second: var(--tangerine);
+}
+.metric[data-tone="black"] {
+  --flat: var(--black);
+  --on-flat: #ffffff;
+  --second: var(--lime);
+}
+
+/* The pattern is a band at the top. No text ever stands on it. */
+.metric::before {
+  border-bottom: var(--rule);
+  background: var(--pattern);
+  content: "";
+}
+.metric[data-pattern="checks"] {
+  --pattern: conic-gradient(var(--second) 25%, transparent 0 50%, var(--second) 0 75%, transparent 0) 0 0 / 28px 28px;
+}
+.metric[data-pattern="rays"] {
+  --pattern: repeating-conic-gradient(from -96deg at 50% 100%, var(--second) 0 9deg, transparent 0 18deg);
+}
+.metric[data-pattern="stripes"] {
+  --pattern: repeating-linear-gradient(-45deg, var(--second) 0 9px, transparent 0 18px);
+}
+.metric[data-pattern="dots"] {
+  --pattern: radial-gradient(var(--second) 0 42%, transparent 44%) 0 0 / 14px 14px;
+}
+
+/* Its meter is as flat as the poster. */
+.metric .meter {
+  padding: 0;
+  border: var(--meter-line) solid var(--black);
+  border-radius: 0;
+  background: #ffffff;
+  box-shadow: none;
+}
+.metric .meter > div {
+  min-width: var(--stripe);
+  background: var(--black);
+}
+.metric .meter:is(.tone-warn, .tone-danger) > div {
+  background: repeating-linear-gradient(-45deg, var(--black) 0 var(--stripe), #ff3b1f 0 calc(2 * var(--stripe)));
+}
+
+/* --- Size m: the number stands above its label. The parent can set --number, --band and --metric-space. --- */
+.metric-row {
+  display: grid;
+  grid-auto-columns: auto;
+  grid-auto-flow: column;
+  gap: 4px;
+  margin: 0;
+  border: var(--rule);
+  background: var(--black);
+}
+.metric.size-m {
+  --meter-height: 22px;
+  --meter-line: 3px;
+  --stripe: 6px;
+  grid-template-rows: var(--band, 40px) 1fr;
+  container-type: inline-size;
+}
+.metric.size-m > * {
+  padding-inline: var(--metric-space, 12px);
+}
+.metric.size-m > .metric-value {
+  /* As large as asked for, or as the length of the number allows */
+  --largest: var(--number, 60px);
+  align-self: end;
+  font: 400 min(var(--largest), (100cqi - 22px) / var(--length) / 0.49) / 1.16 var(--font-number);
+  white-space: nowrap;
+}
+/* Without a meter there is room for a larger number. */
+.metric.size-m:not(:has(.metric-meter)) > .metric-value {
+  --largest: calc(var(--number, 60px) * 1.45);
+  line-height: 1.12;
+}
+.metric.size-m > .metric-label {
+  order: 1;
+  padding-bottom: 9px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.metric.size-m > :is(.metric-meter, .metric-note) {
+  order: 2;
+  padding-bottom: 12px;
+}
+
+/* --- Size l: the label is a heading above the number --- */
+.metric.size-l {
+  --meter-height: 34px;
+  --meter-line: 4px;
+  --stripe: 8px;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 10px;
+  padding: 0 18px 18px;
+  border: var(--rule);
+  box-shadow: 0 5px 8px rgb(16 20 46 / 0.3);
+}
+.metric.size-l::before {
+  height: 46px;
+  margin: 0 -18px 8px;
+}
+.metric.size-l > .metric-label {
+  font: 700 18px/1.3 var(--font);
+}
+.metric.size-l > .metric-value {
+  font: 400 clamp(40px, 5vw, 64px) / 1.12 var(--font-number);
+}

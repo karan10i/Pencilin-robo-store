@@ -1,0 +1,27 @@
+.menu {
+  position: fixed;
+  inset: auto;
+  min-width: 200px;
+  margin: 0;
+  padding: 4px;
+  border: var(--line-width) solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-l);
+}
+.menu > .button {
+  display: flex;
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 0;
+}
+.menu > .button:focus-visible {
+  outline-offset: -3px;
+}
+.menu .icon {
+  color: var(--muted);
+}

@@ -1,0 +1,98 @@
+/* It stays where it is while the page scrolls over it. */
+.pile {
+  --check: rgb(255 111 176 / 0.62) 50%, transparent 0;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: linear-gradient(90deg, var(--check)) 0 0 / 20px 20px, linear-gradient(var(--check)) 0 0 / 20px 20px, #fff3f8;
+}
+.pile > * {
+  position: absolute;
+}
+
+.pile-paper {
+  inset: 0 auto 0 0;
+  filter: drop-shadow(2px 0 1px rgb(16 20 46 / 0.35)) drop-shadow(5px 0 5px rgb(16 20 46 / 0.28));
+}
+/* Torn paper shows its white core along the edge. */
+.pile-paper::before,
+.pile-paper::after {
+  position: absolute;
+  inset: 0;
+  background: #fffefa;
+  mask: var(--torn-right);
+  content: "";
+}
+.pile-paper::after {
+  right: 4px;
+  background: var(--paper);
+  mask-position: left, right 0 top -90px;
+}
+.pile-paper.pink {
+  --paper: var(--dots), var(--pink);
+  right: 9px;
+}
+.pile-paper.cobalt {
+  --paper: var(--graph-white), var(--cobalt);
+  right: 30px;
+}
+.pile-paper.lime {
+  --paper: var(--dots), var(--lime);
+  right: 52px;
+}
+.pile-paper.sheet {
+  --paper: var(--newsprint);
+  right: 70px;
+}
+
+.pile > .disc {
+  --disc: 190px;
+  top: 34%;
+  right: -52px;
+  box-shadow: 0 2px 4px rgb(16 20 46 / 0.4);
+}
+.pile-flower {
+  right: -26px;
+  bottom: 12%;
+  width: 118px;
+  rotate: 14deg;
+}
+.pile-star {
+  top: 21%;
+  right: 4px;
+  width: 74px;
+  rotate: 8deg;
+}
+
+/* Every loop comes out of a hole in the page and goes around its edge. */
+.binding {
+  inset: 0 auto 0 0;
+  width: var(--binding);
+  background: url("./binding.svg") right top / 56px 44px repeat-y, linear-gradient(90deg, #0d2782 9px, transparent 0);
+}
+.binding::before {
+  position: absolute;
+  inset: 0 auto 0 9px;
+  width: 6px;
+  background: linear-gradient(90deg, rgb(16 20 46 / 0.4), transparent);
+  content: "";
+}
+
+/* Where the edge is narrow there are only two papers. */
+@media (max-width: 1199px) {
+  .pile > :is(.pink, .lime, .sticker, .disc) {
+    display: none;
+  }
+  .pile-paper.cobalt {
+    right: calc(var(--edge) * 0.2);
+  }
+  .pile-paper.sheet {
+    right: calc(var(--edge) * 0.84);
+  }
+}
+@media (max-width: 799px) {
+  .binding {
+    display: none;
+  }
+}

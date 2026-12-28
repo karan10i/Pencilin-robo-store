@@ -1,0 +1,33 @@
+.lead {
+  grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+  gap: 16px 32px;
+  padding: 20px 22px;
+}
+.lead-person {
+  grid-row: span 2;
+  overflow-wrap: anywhere;
+}
+.lead .lead-use-case {
+  max-width: 70ch;
+  white-space: pre-wrap;
+}
+.lead-actions {
+  align-self: end;
+  gap: 12px;
+}
+@media (max-width: 860px) {
+  .lead {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lead-person {
+    grid-row: auto;
+  }
+  .lead-actions {
+    gap: 8px;
+  }
+  .lead-actions .button.size-s {
+    flex: 1 0 auto;
+    padding: 6px;
+    font-size: 15px;
+  }
+}

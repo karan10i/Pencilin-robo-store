@@ -1,0 +1,17 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+dist/
+backend/data/
+backend/logs/
+*.log
+.env.*
+!.env.example
+.DS_Store
+pikauvent-app.sh
+*.pem
+*.key
+key.env
+app.env

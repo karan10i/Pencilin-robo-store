@@ -1,0 +1,26 @@
+/* The only rules for the whole site, all of them easy to override. Everything else belongs to a
+   component (its own class) or to one of the two looks: .brutal for the public pages and the admin
+   dashboard, .collage for the client area. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+:where(h1, h2, h3, p, ul, ol) {
+  margin: 0;
+}
+:where(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

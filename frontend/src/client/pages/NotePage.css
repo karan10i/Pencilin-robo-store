@@ -1,0 +1,32 @@
+.note {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--s3);
+  width: 100%;
+  max-width: 800px;
+}
+
+.note-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.note-top [role="status"] {
+  margin-right: auto;
+  padding-left: var(--s1);
+}
+
+.note .note-title {
+  font: 700 28px var(--font-heading);
+}
+
+.note .area {
+  flex: 1;
+  min-height: 300px;
+  padding-block: var(--s3);
+  line-height: 1.6;
+  resize: none;
+}

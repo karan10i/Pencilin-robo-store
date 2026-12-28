@@ -1,0 +1,152 @@
+/* What the file viewers share, and the viewers that need little. Colours and spacing come from src/styles/collage.css. */
+.collage {
+  /* Layout: every viewer fills the space its parent gives it. */
+  .v-root {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    background: var(--sunken);
+    color: var(--ink);
+    font-family: var(--font);
+  }
+  .v-root [hidden] {
+    display: none;
+  }
+  .v-column {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+  }
+  .v-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+  }
+  .v-root :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+
+  /* Loading, errors and the password form, in the middle of the area. */
+  .v-message {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s3);
+    padding: var(--s5);
+    color: var(--muted);
+    text-align: center;
+  }
+  .v-message p {
+    max-width: 44ch;
+  }
+
+  /* The bar with the zoom buttons. */
+  .v-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s4);
+    padding: var(--s1) var(--s2);
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .v-zoom {
+    display: flex;
+  }
+  .v-zoom .button {
+    min-width: 44px;
+    padding: 0 var(--s2);
+    border: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .v-zoom .button:nth-child(2) {
+    min-width: 60px;
+  }
+
+  /* Image */
+  .v-image {
+    position: relative;
+    display: grid;
+    flex: 1;
+    grid-template: 100% / 100%;
+    place-items: center;
+    min-height: 0;
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+  }
+  .v-image[data-zoomed="true"] {
+    cursor: grab;
+  }
+  .v-image[data-zoomed="true"]:active {
+    cursor: grabbing;
+  }
+  .v-image img {
+    max-width: 100%;
+    max-height: 100%;
+  }
+
+  /* Audio and video */
+  .v-audio {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s4);
+    padding: var(--s4);
+  }
+  .v-audio-name {
+    max-width: 100%;
+    margin: 0;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+  .v-audio audio {
+    width: 100%;
+    max-width: 520px;
+  }
+  .v-audio .v-message {
+    position: static;
+    padding: 0;
+  }
+  .v-video {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+  }
+  .v-video video {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .v-video .v-message {
+    pointer-events: none;
+  }
+
+  /* Text */
+  .v-text {
+    flex: 1;
+    min-height: 0;
+    margin: 0;
+    padding: var(--s4);
+    overflow: auto;
+    background: var(--surface);
+    font: 0.875rem/1.6 var(--mono);
+    overflow-wrap: anywhere;
+    tab-size: 4;
+    white-space: pre-wrap;
+  }
+}

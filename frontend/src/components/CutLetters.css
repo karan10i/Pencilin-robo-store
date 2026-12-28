@@ -1,0 +1,89 @@
+/* Four fonts, seven papers and five shapes. They repeat at different steps, so neighbours never match. */
+.cut-letters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1em 0.4em;
+  font-size: var(--letter-size);
+  line-height: 1;
+  filter: drop-shadow(0 1px 0 rgb(8 10 30 / 0.55)) drop-shadow(1px 3px 2px rgb(8 10 30 / 0.35));
+}
+
+.cut-word {
+  display: flex;
+  align-items: center;
+}
+
+.cut-word > span {
+  display: grid;
+  place-items: center;
+  min-width: 0.7em;
+  height: 1.16em;
+  margin-right: -0.02em;
+  padding-inline: 0.12em;
+  background: #fffefa;
+  color: var(--night);
+  font: 1em/1 var(--font-number);
+  text-transform: uppercase;
+  clip-path: polygon(0 5%, 96% 0, 100% 95%, 5% 100%);
+}
+
+.cut-word > span:nth-child(4n + 2) {
+  min-width: 1.05em;
+  height: 1.55em;
+  font: 0.74em/1 var(--font-heading);
+  -webkit-text-stroke: 0.03em;
+  text-transform: none;
+}
+.cut-word > span:nth-child(4n + 3) {
+  min-width: 0.96em;
+  height: 1.28em;
+  padding: 0 0.04em 0.06em 0.1em;
+  font: 0.86em/1 var(--font-lcd);
+}
+.cut-word > span:nth-child(4n) {
+  height: 1.12em;
+  padding-bottom: 0.08em;
+  font: 750 1em/1 var(--font);
+  text-transform: none;
+}
+
+.cut-word > span:nth-child(7n + 2) {
+  background: var(--lime);
+}
+.cut-word > span:nth-child(7n + 3) {
+  background: var(--night);
+  color: #ffffff;
+}
+.cut-word > span:nth-child(7n + 4) {
+  background: var(--tangerine);
+}
+/* A shiny silver sticker */
+.cut-word > span:nth-child(7n + 5) {
+  background: linear-gradient(160deg, #ffffff, #b3bfd0 34%, #f8fafc 52%, #93a1b8 66%, #dfe5ee);
+}
+.cut-word > span:nth-child(7n + 6) {
+  background: var(--ice);
+  color: var(--cobalt-dark);
+}
+.cut-word > span:nth-child(7n) {
+  background: var(--dots), #fffefa;
+  color: var(--cobalt);
+}
+
+.cut-word > span:nth-child(5n + 2) {
+  rotate: 3deg;
+  clip-path: polygon(4% 0, 100% 4%, 95% 100%, 0 96%);
+}
+.cut-word > span:nth-child(5n + 3) {
+  rotate: -4deg;
+  clip-path: polygon(0 0, 100% 6%, 97% 94%, 6% 100%);
+}
+.cut-word > span:nth-child(5n + 4) {
+  rotate: 2deg;
+  translate: 0 -0.05em;
+  clip-path: polygon(6% 4%, 94% 0, 100% 100%, 0 93%);
+}
+.cut-word > span:nth-child(5n) {
+  rotate: -2deg;
+  translate: 0 0.04em;
+}

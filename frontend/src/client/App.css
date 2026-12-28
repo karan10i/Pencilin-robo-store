@@ -1,0 +1,6 @@
+.starting {
+  display: grid;
+  place-content: center;
+  min-height: 100dvh;
+  padding: var(--s4);
+}

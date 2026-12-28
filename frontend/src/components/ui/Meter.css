@@ -1,0 +1,10 @@
+.meter {
+  height: var(--meter-height);
+  border: var(--line-width) solid var(--input-line);
+  background: var(--surface);
+  overflow: hidden;
+}
+.meter > div {
+  height: 100%;
+  background: var(--tone);
+}

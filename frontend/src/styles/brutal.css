@@ -1,0 +1,219 @@
+/* The look of the public pages and the admin dashboard: thick lines, flat colours, hard shadows.
+   Colours: enamel green like a steel cupboard, stamp-pad blue, red file tape, buff file covers.
+   The first part sets what the components ask for, in the same order as collage.css. */
+@import "@fontsource/archivo-black/index.css";
+@import "@fontsource-variable/space-grotesk/index.css";
+
+.brutal {
+  --green: #7dd3ae;
+  --blue: #3346f0;
+  --red: #ff5c3d;
+  --dark-red: #b01c06;
+  --buff: #f7d08a;
+
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --ink: #111111;
+  --muted: #444444;
+  --line: var(--ink);
+  --input-line: var(--ink);
+  --accent: var(--red);
+  --focus: var(--ink);
+  --backdrop: rgb(17 17 17 / 0.6);
+
+  --font: "Space Grotesk Variable", system-ui, sans-serif;
+  --font-heading: "Archivo Black", "Arial Black", sans-serif;
+  --text-s: 15px;
+  --text-l: 20px;
+  --heading-s: 22px;
+  --heading-m: clamp(24px, 2.6vw, 34px);
+  --heading-l: clamp(30px, 4vw, 52px);
+  --heading-xl: clamp(34px, 5.2vw, 68px);
+  --heading-weight: 400;
+  --heading-leading: 1.08;
+  --button-weight: 700;
+  --label-weight: 700;
+
+  --line-width: 3px;
+  --card-line-width: 3px;
+  --radius: 0;
+  --shadow: 6px 6px 0 var(--ink);
+  --shadow-l: 9px 9px 0 var(--ink);
+
+  --control-height: 46px;
+  --control-height-s: 44px;
+  --control-height-l: 60px;
+  --input-height: 50px;
+  --meter-height: 48px;
+  --button-space: 18px;
+  --button-gap: 14px;
+  --field-gap: 6px;
+  --form-gap: 20px;
+  --card-gap: 18px;
+  --card-padding-s: 14px 18px;
+  --card-padding: 24px;
+  --card-padding-l: clamp(20px, 3vw, 36px);
+  --empty-padding: 28px 24px;
+  --dialog-width: 520px;
+  --dialog-buttons: flex-start;
+
+  --gutter: clamp(16px, 5vw, 72px); /* beside the content of a page */
+
+  color-scheme: light;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--ink);
+  font: 500 17px/1.5 var(--font);
+}
+.brutal > main {
+  flex: 1;
+}
+
+/* Tones: the colour, the text on it, and a colour for text of that tone on white. */
+.brutal .tone-plain {
+  --tone: #ffffff;
+  --on-tone: #111111;
+}
+.brutal .tone-accent {
+  --tone: var(--accent);
+  --on-tone: #111111;
+  --tone-text: var(--dark-red);
+}
+.brutal .tone-good {
+  --tone: var(--green);
+  --on-tone: #111111;
+  --tone-text: #17694a;
+}
+.brutal .tone-warn {
+  --tone: var(--buff);
+  --on-tone: #111111;
+  --tone-text: #7a4b00;
+}
+.brutal .tone-danger {
+  --tone: var(--red);
+  --on-tone: #111111;
+  --tone-text: var(--dark-red);
+}
+.brutal .tone-info {
+  --tone: var(--blue);
+  --on-tone: #ffffff;
+  --tone-text: var(--blue);
+}
+
+/* Plain elements */
+:where(.brutal) a {
+  color: inherit;
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+:where(.brutal) :focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* What only this look does to the components */
+.brutal .heading {
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+/* Buttons press into their shadow. */
+.brutal .button {
+  font-size: 17px;
+  line-height: 1.2;
+}
+.brutal .button.size-s {
+  font-size: 16px;
+}
+.brutal .button.size-l {
+  font-size: 20px;
+}
+.brutal .button.solid {
+  --depth: 5px;
+  box-shadow: var(--depth) var(--depth) 0 var(--ink);
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+.brutal :is(.button.solid.size-s, .site-header .button.solid) {
+  --depth: 3px;
+}
+.brutal .button.solid:hover {
+  transform: translate(2px, 2px);
+  box-shadow: calc(var(--depth) - 2px) calc(var(--depth) - 2px) 0 var(--ink);
+}
+.brutal .button.solid:active {
+  transform: translate(var(--depth), var(--depth));
+  box-shadow: 0 0 0 var(--ink);
+}
+.brutal .button:disabled {
+  background: #e4e4e4;
+  color: #4a4a4a;
+  border-style: dashed;
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+}
+
+.brutal .input {
+  padding-block: 10px;
+}
+.brutal .input:focus-visible {
+  outline-color: var(--blue);
+  outline-offset: 0;
+}
+.brutal .input::placeholder {
+  color: #555555;
+}
+.brutal .meter > div {
+  box-sizing: content-box; /* when full, the line at its end is outside the meter */
+  border-right: var(--line-width) solid var(--line);
+}
+.brutal :is(.badge, .notice) {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.brutal .dialog {
+  --form-gap: 18px;
+  box-shadow: 10px 10px 0 var(--ink);
+}
+.brutal .error-text {
+  padding-left: 12px;
+  border-left: 8px solid var(--red);
+  font-weight: 700;
+}
+.brutal .empty-state {
+  border: var(--line-width) dashed var(--line);
+}
+
+/* A row of boxes that share their lines. The chosen one is black. */
+.brutal .choice-group {
+  flex-wrap: wrap;
+  padding: 0 0 3px 3px;
+}
+.brutal .choice-group .button {
+  flex: 1 0 auto;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  margin: 0 0 -3px -3px;
+  padding: 8px 14px;
+  border-color: var(--line);
+  background: var(--surface);
+  line-height: 1.5;
+}
+.brutal .choice-group .button:hover {
+  background: var(--buff);
+}
+.brutal .choice-group .button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--surface);
+}
+.brutal .choice-group .button:focus-visible {
+  z-index: 1;
+}
+.brutal .choice-group .count {
+  font-family: var(--font-heading);
+  font-weight: 400;
+}

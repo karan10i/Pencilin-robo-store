@@ -1,0 +1,11 @@
+.search-box {
+  position: relative;
+}
+.search-box > .icon {
+  position: absolute;
+  top: calc(50% - 10px);
+  left: 17px;
+}
+.search-box.with-icon > .input {
+  padding-left: 44px;
+}

@@ -1,0 +1,15 @@
+.closing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px 48px;
+  padding: clamp(40px, 6vw, 80px) var(--gutter);
+  border-top: var(--line-width) solid var(--line);
+  background: var(--red);
+}
+.closing > div {
+  display: grid;
+  gap: 12px;
+  max-width: 760px;
+}

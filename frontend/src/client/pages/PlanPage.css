@@ -1,0 +1,66 @@
+.plan {
+  display: grid;
+  gap: 24px;
+  padding-top: 6px;
+}
+
+.plan-sizes li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  min-height: 50px;
+  padding: 8px 0;
+  border-top: 1px solid #cfd5e4;
+}
+.plan-sizes li:first-child {
+  border: 0;
+}
+.plan-sizes .badge {
+  margin-left: var(--s3);
+}
+
+/* The two posters stand side by side and share the rule between them. */
+@media (min-width: 640px) {
+  .plan {
+    grid-template-columns: 1.7fr 1fr;
+    column-gap: 0;
+  }
+  .plan > .card {
+    grid-column: 1 / -1;
+  }
+  .plan > .metric + .metric {
+    margin-left: -4px;
+  }
+}
+
+/* The sizes stand beside each other, like the prices in a shop window. */
+@media (min-width: 1000px) {
+  .plan-sizes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+  .plan-sizes li {
+    flex-direction: column;
+    justify-content: start;
+    align-items: start;
+    gap: 6px;
+    padding: 6px 16px 10px;
+    border: 0;
+    border-left: 1px solid #cfd5e4;
+  }
+  .plan-sizes li:first-child {
+    padding-left: 0;
+  }
+  .plan-sizes .text.bold {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 10px;
+    font: 400 34px/1.15 var(--font-number);
+  }
+  .plan-sizes .badge {
+    margin: 0;
+    font: 650 14px/1.4 var(--font);
+  }
+}

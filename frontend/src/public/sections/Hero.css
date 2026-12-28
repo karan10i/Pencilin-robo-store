@@ -1,0 +1,25 @@
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 32px clamp(24px, 4vw, 64px);
+  padding: 0 var(--gutter);
+  border-bottom: var(--line-width) solid var(--line);
+  background: var(--green);
+}
+.hero-text {
+  align-self: center;
+  display: grid;
+  gap: 22px;
+  padding: 48px 0;
+}
+.hero-text .text {
+  max-width: 34ch;
+}
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero-text {
+    padding: 36px 0 0;
+  }
+}

@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pikauvent trial</title>
+    <meta
+      name="claude:search"
+      content="A clickable trial of Pikauvent, a private online cupboard for Word and PDF documents. Try the whole flow in the browser: ask for access, confirm in a test inbox, approve as the admin, choose a password, then upload and read documents. Nothing is saved or sent. A thin dark bar with shortcuts sits above the app. Also called: demo, prototype, mock app."
+    />
+    <style>
+      /* The bar is plain on purpose, so nobody takes it for a part of the app below it. */
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+        height: 100dvh;
+        margin: 0;
+        overflow: hidden;
+        background: #fff;
+      }
+      iframe {
+        flex: 1;
+        min-height: 0;
+        width: 100%;
+        border: 0;
+      }
+      .bar {
+        position: relative;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 14px;
+        padding: 5px 12px;
+        background: #23262b;
+        color: #e8eaed;
+        font: 13px/1.35 system-ui, sans-serif;
+      }
+      .bar > p {
+        flex: 1 1 300px;
+        margin: 0;
+      }
+      .buttons {
+        display: flex;
+        gap: 4px;
+      }
+      .bar button,
+      summary {
+        min-height: 32px;
+        padding: 0 10px;
+        border: 1px solid #6b7078;
+        border-radius: 6px;
+        background: none;
+        color: inherit;
+        font: inherit;
+        line-height: 30px;
+        white-space: nowrap;
+        cursor: pointer;
+      }
+      .bar button:hover,
+      summary:hover {
+        background: #3b4047;
+      }
+      .bar button[aria-pressed="true"] {
+        background: #e8eaed;
+        color: #23262b;
+      }
+      :focus-visible {
+        outline: 2px solid #9cc3ff;
+        outline-offset: 2px;
+      }
+      summary {
+        list-style: none;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      .more {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        z-index: 1;
+        width: min(380px, 100vw);
+        max-height: calc(100dvh - 110px);
+        padding: 14px;
+        overflow-y: auto;
+        background: #23262b;
+        box-shadow: 0 8px 20px rgb(0 0 0 / 0.4);
+      }
+      .more > * {
+        margin: 0 0 12px;
+      }
+      .more > :last-child {
+        margin: 0;
+      }
+      dl {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 2px 12px;
+      }
+      dd {
+        margin: 0;
+        font-family: ui-monospace, monospace;
+        overflow-wrap: anywhere;
+      }
+      label {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        min-height: 32px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      input {
+        width: 18px;
+        height: 18px;
+        margin: 0;
+      }
+      #news {
+        flex-basis: 100%;
+        color: #ffd479;
+      }
+      #news:empty {
+        display: none;
+      }
+      @media (max-width: 599px) {
+        .bar {
+          padding: 5px 8px;
+          font-size: 12.5px;
+        }
+        .buttons {
+          flex-wrap: wrap;
+          width: 100%;
+          font-size: 12px;
+        }
+        .bar button,
+        summary {
+          min-height: 36px;
+          padding: 0 6px;
+          line-height: 34px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bar" role="region" aria-label="Trial">
+      <p>
+        <strong>Trial.</strong> Nothing leaves this browser and no mail is sent. Reloading starts over. Use invented
+        details.
+      </p>
+      <div class="buttons">
+        <button type="button" data-go="visitor">Visitor</button>
+        <button type="button" data-go="inbox">Test inbox</button>
+        <button type="button" data-go="admin">Admin</button>
+        <button type="button" data-go="client">Client area</button>
+        <details id="menu">
+          <summary>More</summary>
+          <div class="more">
+            <label><input type="checkbox" id="short" /> Sign out after 1 minute</label>
+            <p>
+              Instead of after 10 minutes. Sign in, then don't touch the app. The time left shows in this bar. The app
+              asks “Are you still there?” 6 seconds before the end, in the real app 1 minute before.
+            </p>
+            <p>“Admin” and “Client area” sign in for you. To type it yourself:</p>
+            <dl>
+              <dt>Admin</dt>
+              <dd>%ADMIN%</dd>
+              <dt>Client</dt>
+              <dd>%CLIENT%</dd>
+            </dl>
+            <p>
+              There are two places, and the client has one. Approve one request and all space is taken. Word files you
+              add are shown in a simplified way, PDFs as they are.
+            </p>
+            <button type="button" id="restart">Start over</button>
+          </div>
+        </details>
+      </div>
+      <p id="news" role="status"></p>
+    </div>
+    <iframe id="app" title="Pikauvent" allow="fullscreen" src="app.html"></iframe>
+    <!-- app -->
+    <script>
+      {
+        const byId = (id) => document.getElementById(id);
+        const frame = byId("app");
+        const buttons = [...document.querySelectorAll("[data-go]")];
+        const inbox = buttons.find((button) => button.dataset.go === "inbox");
+        const menu = byId("menu");
+        const news = byId("news");
+        const short = byId("short");
+        const downloads = Promise.resolve(window.claude?.use?.("downloads")).catch(() => null);
+        let newsUntil = 0;
+
+        const tell = (request) => frame.contentWindow.postMessage(request, "*");
+        const say = (text) => {
+          news.textContent = text;
+          newsUntil = Date.now() + 8000;
+        };
+
+        for (const button of buttons) {
+          button.onclick = () => {
+            menu.open = false;
+            tell({ go: button.dataset.go });
+          };
+        }
+        short.onchange = () => {
+          menu.open = false;
+          tell({ idleSeconds: short.checked ? 60 : 600 });
+        };
+        byId("restart").onclick = () => {
+          menu.open = false;
+          short.checked = false;
+          if (frame.srcdoc) frame.srcdoc = frame.srcdoc;
+          else frame.src = "app.html";
+        };
+        // A click in the app is a click in another page: this one only loses the focus.
+        window.addEventListener("blur", () => (menu.open = false));
+        document.addEventListener("keydown", (e) => e.key === "Escape" && (menu.open = false));
+
+        function show({ role, mails, idleSeconds, secondsLeft }) {
+          inbox.textContent = mails ? `Test inbox (${mails})` : "Test inbox";
+          for (const button of buttons) {
+            const { go } = button.dataset;
+            if (go === "inbox") continue;
+            const now = { admin: "admin", customer: "client" }[role] ?? "visitor";
+            button.setAttribute("aria-pressed", String(go === now));
+          }
+          if (Date.now() < newsUntil) return;
+          if (idleSeconds >= 600) news.textContent = "";
+          else if (secondsLeft === null) news.textContent = "Sign-out after 1 minute is on. Sign in to see it.";
+          else news.textContent = `Signs out in ${secondsLeft} seconds, unless you use the app.`;
+        }
+
+        async function save({ name, data }) {
+          const claude = await downloads;
+          if (claude) {
+            try {
+              await claude.save({ filename: name, data });
+            } catch (e) {
+              if (e?.code !== "declined") say("This file can't be downloaded here. In the real app it can.");
+            }
+          } else if (location.protocol === "file:") {
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(data);
+            link.download = name;
+            link.click();
+            setTimeout(() => URL.revokeObjectURL(link.href), 60_000);
+          } else say("Downloads don't work in this window. In the real app they do.");
+        }
+
+        window.addEventListener("message", ({ source, data }) => {
+          if (source !== frame.contentWindow || !data) return;
+          if (data.status) show(data.status);
+          if (data.download) save(data.download);
+          if (data.problem) say(data.problem);
+        });
+      }
+    </script>
+  </body>
+</html>

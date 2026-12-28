@@ -1,0 +1,87 @@
+/* The reader around the pages. What pdf.js itself draws is styled in pdfjs.css. */
+.collage {
+  .v-desk {
+    position: relative;
+    display: flex;
+    flex: 1;
+    min-height: 0;
+  }
+  .v-pdf {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+  }
+  .v-pdf-scroll {
+    position: absolute;
+    inset: 0;
+    padding-top: var(--s2);
+    overflow: auto;
+    touch-action: pan-x pan-y; /* usePdf.ts handles pinching */
+  }
+  .v-pdf-scroll:focus-visible {
+    outline: none; /* it always has the focus while reading */
+  }
+
+  .v-resumed {
+    position: absolute;
+    bottom: 64px;
+    left: 50%;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: var(--s3);
+    max-width: calc(100% - 16px);
+    padding: 6px 8px 6px 20px;
+    border: 1px solid var(--bar-line);
+    border-radius: 999px;
+    background: var(--surface);
+    box-shadow: var(--shadow-l);
+    font-size: 15px;
+    translate: -50% 0;
+  }
+  @media (max-width: 639px) {
+    .v-resumed {
+      width: max-content;
+      border-radius: 22px;
+    }
+  }
+}
+
+/* On small screens the bars lie over the pages, and step back while you read on. */
+@media (max-width: 799px), (max-height: 500px) {
+  .collage .preview-sheet:has(.v-reader) {
+    > header {
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 4;
+      transition: translate 0.25s;
+    }
+
+    .v-bar {
+      position: absolute;
+      inset: auto 0 0;
+      z-index: 2;
+      transition: translate 0.25s;
+    }
+
+    .v-pdf-scroll {
+      padding-block: var(--header) 50px;
+    }
+
+    :is(.v-find, .v-sheet) {
+      top: calc(var(--header) + var(--s2));
+    }
+
+    .v-contents {
+      padding-block: var(--header) 50px;
+    }
+
+    &:has([data-quiet="true"]) > header:not(:has(:focus-visible)) {
+      translate: 0 -105%;
+    }
+
+    [data-quiet="true"] .v-bar:not(:has(:focus-visible)) {
+      translate: 0 110%;
+    }
+  }
+}

@@ -1,0 +1,7 @@
+.file-type {
+  display: block;
+  color: var(--on-type);
+  font-family: var(--font-heading);
+  line-height: 1;
+  -webkit-text-stroke: 0.4px;
+}

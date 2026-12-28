@@ -1,0 +1,11 @@
+.inbox {
+  display: grid;
+  gap: 24px;
+  align-content: start;
+  justify-items: start;
+  width: min(860px, 100% - 40px);
+  margin: 40px auto 80px;
+}
+.inbox > .card {
+  width: 100%;
+}

@@ -1,0 +1,108 @@
+/* A torn cobalt paper. This file also says where the parts of Sidebar and TopBar stand on it. */
+.masthead {
+  --focus: #ffffff;
+  --letter-size: 27px;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px 12px;
+  margin-right: calc(var(--edge) * -1);
+  padding: 10px 14px 26px 16px;
+  filter: drop-shadow(0 1px 1px rgb(16 20 46 / 0.4)) drop-shadow(0 4px 4px rgb(16 20 46 / 0.25));
+}
+.masthead::before,
+.masthead::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #fffefa;
+  mask: var(--torn-bottom);
+  content: "";
+}
+.masthead::after {
+  bottom: 5px;
+  background: var(--graph-white), var(--cobalt);
+  mask-position: top, bottom 0 left -140px;
+}
+
+/* The search and the used space are displays in a chrome frame. */
+.top-search .input,
+.space-meter {
+  --frame: var(--lcd) padding-box, var(--chrome) border-box;
+  min-height: 54px;
+  border: 5px solid transparent;
+  border-radius: 14px;
+  background: var(--frame);
+  box-shadow: 0 0 0 1px #0a1f6b, 0 4px 7px rgb(2 8 40 / 0.4);
+  color: var(--lcd-ink);
+}
+
+.topbar .icon-button {
+  grid-area: 1 / 2;
+}
+.top-search {
+  grid-column: 1 / -1;
+}
+
+/* Two rows: the name and the keys, and the search and the used space below them, as one display. */
+@media (min-width: 800px) {
+  .masthead {
+    --letter-size: 31px;
+    grid-template-columns: auto auto minmax(0, 1fr) auto auto;
+    gap: 12px 8px;
+    padding: 14px calc(var(--edge) + 6px) 30px 20px;
+  }
+  .masthead > .cut-letters {
+    margin-right: 14px;
+  }
+  .sidebar > .nav-key {
+    grid-area: 1 / 5;
+  }
+  .top-search {
+    grid-area: 2 / 1 / 3 / 4;
+    margin-right: -8px; /* no gap */
+  }
+  .top-search .input {
+    border-right: 0;
+    border-radius: 14px 0 0 14px;
+  }
+  .sidebar .space-meter {
+    grid-area: 2 / 4 / 3 / 6;
+    border-left: 0;
+    border-radius: 0 14px 14px 0;
+    background: linear-gradient(rgb(10 33 88 / 0.35) 0 0) left / 2px 28px no-repeat padding-box, var(--frame); /* a thin line between them */
+  }
+}
+
+/* One row, as soon as everything fits. */
+@media (min-width: 1000px) {
+  .masthead {
+    --letter-size: 29px;
+    padding-block: 18px 32px;
+  }
+  .top-search {
+    grid-area: 1 / 3;
+    margin-left: 8px;
+  }
+  .sidebar .space-meter {
+    grid-area: 1 / 4;
+    margin-right: 10px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .masthead {
+    --letter-size: 40px;
+    padding: 16px 26px 34px 28px;
+  }
+  .masthead > .cut-letters {
+    margin-right: 22px;
+  }
+  .top-search {
+    margin-left: 18px;
+  }
+  .sidebar .space-meter {
+    margin-right: 20px;
+  }
+}

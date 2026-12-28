@@ -1,0 +1,17 @@
+.badge {
+  display: inline-block;
+  margin: 0;
+  overflow-wrap: anywhere;
+  padding: 10px 14px;
+  border: var(--card-line-width) solid var(--line);
+  background: var(--tone);
+  color: var(--on-tone);
+}
+.badge.size-s {
+  display: inline; /* fits in a line of text */
+  padding: 3px 8px;
+  font-size: var(--text-s);
+}
+.badge.size-l {
+  font-size: var(--text-l);
+}

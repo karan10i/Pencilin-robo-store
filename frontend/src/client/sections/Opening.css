@@ -1,0 +1,141 @@
+/* A document opens, in 0.68 seconds: its sleeve comes up from its place, the disc slides out to the right, and
+ the sleeve grows until it is the page. Opening.tsx says where it starts. Closing is the same backwards. */
+.opening {
+  --x: 0px;
+  --y: 25vh;
+  --scale: 0.2;
+  --time: 0.68s;
+  position: fixed;
+  top: calc(var(--header, 0px) + var(--s2));
+  left: 50%;
+  z-index: 20;
+  width: min(var(--page-width), 100%);
+  aspect-ratio: 1 / 1.414;
+  margin-left: calc(min(var(--page-width), 100%) / -2);
+  container-type: inline-size;
+  pointer-events: none;
+  transform-origin: 50% 0;
+  animation: sleeve-up var(--time) both;
+}
+
+.opening > .disc {
+  --disc: 92cqi;
+  position: absolute;
+  top: 3cqi;
+  left: 4cqi;
+  animation: disc-out var(--time) both;
+}
+
+.opening-sleeve {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--white-paper);
+  box-shadow: var(--shadow-l);
+  animation: sleeve-page var(--time) both;
+}
+.opening-sleeve > * {
+  animation: print-off var(--time) both;
+}
+.opening-strip {
+  display: grid;
+  place-content: center;
+  height: 26cqi;
+  padding-bottom: 4cqi;
+  background: var(--print), var(--type);
+  mask: var(--torn-bottom);
+}
+.opening .file-type {
+  font-size: 9cqi;
+}
+.opening-sleeve p {
+  padding: 6cqi 7cqi;
+  font-size: 6.5cqi;
+  font-weight: 650;
+  line-height: 1.32;
+  overflow-wrap: anywhere;
+}
+
+.closing.opening {
+  --time: 0.45s;
+}
+.closing.opening,
+.closing :is(.disc, .opening-sleeve, .opening-sleeve > *) {
+  animation-direction: reverse;
+}
+
+/* The reader below stays empty until the sleeve is a page. */
+.preview-sheet:has(~ .opening) .preview-body {
+  animation: page-in 0.68s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opening {
+    visibility: hidden;
+  }
+}
+
+@keyframes sleeve-up {
+  from {
+    transform: translate(var(--x), var(--y)) scale(var(--scale));
+    animation-timing-function: cubic-bezier(0.25, 0.7, 0.3, 1);
+  }
+  32%,
+  52% {
+    transform: translateY(10vh) scale(0.45);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.15, 1);
+  }
+  86% {
+    transform: none;
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes disc-out {
+  from,
+  14% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
+  }
+  54% {
+    transform: translateX(62%) rotate(130deg);
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  80%,
+  to {
+    transform: translateX(120%) rotate(230deg);
+    opacity: 0;
+  }
+}
+@keyframes sleeve-page {
+  from,
+  60% {
+    background-color: var(--white-paper);
+  }
+  86%,
+  to {
+    background-color: #ffffff;
+  }
+}
+@keyframes print-off {
+  from,
+  55% {
+    opacity: 1;
+  }
+  80%,
+  to {
+    opacity: 0;
+  }
+}
+@keyframes page-in {
+  from,
+  78% {
+    opacity: 0;
+  }
+  88% {
+    opacity: 1;
+  }
+}

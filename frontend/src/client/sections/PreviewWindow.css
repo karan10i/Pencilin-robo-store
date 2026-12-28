@@ -1,0 +1,81 @@
+/* The page and the desk around it are plain. Only the bars belong to the album: here a cobalt paper at the top. */
+.preview {
+  --header: 60px;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  overflow: hidden;
+}
+
+.preview-sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--sunken);
+  color: var(--ink);
+  animation: appear 0.3s;
+}
+
+.preview-sheet > header {
+  --ink: #ffffff;
+  --focus: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--header);
+  padding: 0 12px;
+  background: var(--top, var(--cobalt));
+  color: #ffffff;
+}
+.preview-sheet > header .button.quiet:hover:not(:disabled) {
+  background: rgb(0 0 0 / 0.28);
+}
+.preview-sheet > header h2 {
+  flex: 1;
+  min-width: 0;
+  padding-left: 6px;
+  font-size: 17px;
+}
+
+.preview-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.preview-body > .empty-state {
+  align-content: center;
+  height: 100%;
+}
+
+/* On phones only the icons, with the text for screen readers. */
+@media (max-width: 639px) {
+  .preview-sheet > header {
+    padding: 0 6px;
+  }
+  .preview-sheet > header .button > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .preview-sheet > header .button.solid {
+    gap: 0;
+    width: 44px;
+    padding: 0;
+    border-color: transparent;
+    background: none;
+    box-shadow: none;
+    color: #ffffff;
+  }
+  .preview-sheet > header .button.solid::before {
+    content: none;
+  }
+}

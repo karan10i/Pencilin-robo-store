@@ -1,0 +1,49 @@
+/* The three papers to read on: a filter on the pages, and the desk and the bars around them to match. */
+.collage {
+  .preview {
+    --bar: linear-gradient(#fbfcfd, #d8dfe9);
+    --bar-line: #8492aa;
+  }
+
+  [data-paper="warm"] .page {
+    filter: brightness(0.87) sepia(0.4);
+  }
+  .preview:has([data-paper="warm"]) {
+    --sunken: #d6cab1;
+    --bar: linear-gradient(#f7eed9, #e6d9ba);
+    --bar-line: #a08f69;
+    --surface: #f8efd9;
+  }
+
+  [data-paper="night"] .page {
+    filter: invert(0.9) hue-rotate(180deg);
+  }
+  .preview:has([data-paper="night"]) {
+    color-scheme: dark;
+    accent-color: #9db3ff;
+    --top: #161a2b; /* the bar at the top */
+    --bar: linear-gradient(#262c42, #1b2032);
+    --bar-line: #0a0d18;
+    --progress: #7f9cff;
+    --bg: #0d101b;
+    --sunken: #0d101b;
+    --surface: #1f2438;
+    --ink: #e4e8f3;
+    --muted: #a9b0c6;
+    --line: #3c445e;
+    --input-line: #6f7a99;
+    --accent: #9db3ff;
+    --accent-soft: #2f3a63;
+    --focus: #b3c4ff;
+    --danger: #ff9d92;
+    --key: linear-gradient(#434b66, #343b53 46%, #2a3046 54%, #363d56);
+    --key-ink: #e4e8f3;
+    --key-line: #0a0d18;
+    --key-lip: #0a0d18;
+    --gloss: linear-gradient(rgb(255 255 255 / 0.2), transparent);
+    --lcd: linear-gradient(#0d2b38, #113642);
+    --lcd-ink: #9fe6f5;
+    --lcd-shadow: inset 0 2px 5px rgb(0 0 0 / 0.6), inset 0 0 0 1px #2c5766;
+    --page-shadow: none;
+  }
+}

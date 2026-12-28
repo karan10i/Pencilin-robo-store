@@ -1,0 +1,21 @@
+.heading {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: var(--heading-weight);
+  line-height: var(--heading-leading);
+}
+.heading:focus {
+  outline: none; /* gets the focus only so that it is read out */
+}
+.heading.size-s {
+  font-size: var(--heading-s);
+}
+.heading.size-m {
+  font-size: var(--heading-m);
+}
+.heading.size-l {
+  font-size: var(--heading-l);
+}
+.heading.size-xl {
+  font-size: var(--heading-xl);
+}

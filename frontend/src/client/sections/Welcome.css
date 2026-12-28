@@ -1,0 +1,239 @@
+/* Papers pasted over each other. What one reads is straight, only what lies behind it is not. */
+.welcome {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  min-height: 410px; /* the page does not move when the rest has loaded */
+  margin-bottom: 6px;
+  padding: 14px;
+  isolation: isolate;
+}
+/* A gingham cloth and a cobalt paper under everything */
+.welcome::before,
+.welcome::after {
+  position: absolute;
+  z-index: -2;
+  box-shadow: var(--shadow);
+  content: "";
+}
+.welcome::before {
+  --check: rgb(150 200 0 / 0.6) 50%, transparent 0;
+  inset: 0 -4px 10px;
+  background: linear-gradient(90deg, var(--check)) 0 0 / 18px 18px, linear-gradient(var(--check)) 0 0 / 18px 18px, #fbffe6;
+  rotate: -0.6deg;
+}
+.welcome::after {
+  inset: 34% -6px -4px 44%;
+  background: var(--graph-white), var(--cobalt);
+  rotate: 0.7deg;
+}
+
+/* Whose album it is: letters on a torn pink paper */
+.welcome-name {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 9px;
+  min-width: 0;
+  padding: 10px 14px 25px;
+  container-type: inline-size;
+  filter: drop-shadow(0 1px 1px rgb(16 20 46 / 0.4)) drop-shadow(0 5px 6px rgb(16 20 46 / 0.3));
+}
+.welcome-name::before,
+.welcome-name::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #fffefa;
+  mask: var(--torn-bottom);
+  content: "";
+}
+/* The dots of a printed picture, larger towards the corner */
+.welcome-name::after {
+  bottom: 5px;
+  background:
+    radial-gradient(circle at 100% 0, transparent, var(--pink) 62%),
+    radial-gradient(#d61f77 3.4px, transparent 4px) 0 0 / 11px 11px,
+    var(--pink);
+  mask-position: top, bottom 0 left -140px;
+}
+.welcome-name .cut-letters {
+  /* One line if the letters can be large enough, or else as large as the longest word allows.
+     A word that is still too long goes on in the next line. */
+  --one-line: calc(100cqi / var(--letters) / 0.86);
+  --letter-size: max(24px, min(max(var(--one-line), var(--smallest, 25px)), 100cqi / var(--longest) / 0.98, 60px));
+}
+.welcome-name .cut-word {
+  flex-wrap: wrap;
+}
+.welcome-name p {
+  padding: 4px 12px 5px;
+  background: var(--night);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+/* The newest document: a disc in its sleeve, in the size of a small poster */
+.welcome-newest {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  padding-right: 46px;
+  filter: drop-shadow(0 1px 1px rgb(16 20 46 / 0.4)) drop-shadow(0 5px 6px rgb(16 20 46 / 0.28));
+}
+.welcome-newest > .disc {
+  --disc: 128px;
+  position: absolute;
+  top: calc(50% - var(--disc) / 2);
+  right: 0;
+  transition: translate 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), rotate 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.welcome-newest:hover > .disc {
+  rotate: 60deg;
+  translate: 9px 0;
+}
+.welcome-newest:has(a:focus-visible) {
+  outline: 3px solid var(--cobalt);
+  outline-offset: 3px;
+}
+.welcome-sleeve {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 0 16px 12px;
+  background: var(--white-paper);
+}
+.welcome-strip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 -16px;
+  padding: 7px 16px 17px;
+  background: var(--print), var(--type);
+  color: var(--on-type);
+  font-size: 14px;
+  font-weight: 650;
+  white-space: nowrap;
+  mask: var(--torn-bottom);
+}
+.welcome-strip .file-type {
+  font-size: 18px;
+}
+.welcome-newest a {
+  display: -webkit-box;
+  overflow: hidden;
+  outline: none;
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+/* All of the sleeve opens it. */
+.welcome-newest a::after {
+  position: absolute;
+  inset: 0 -46px 0 0;
+  content: "";
+}
+.welcome-date {
+  margin-top: auto;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.welcome .metric-row {
+  --number: 36px;
+  --band: 22px;
+  --metric-space: 10px;
+  grid-auto-columns: minmax(0, 1.06fr) minmax(0, 0.85fr) minmax(0, 1.35fr);
+  box-shadow: 0 5px 8px rgb(16 20 46 / 0.3);
+}
+
+.welcome-star {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .welcome {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 18px;
+    min-height: 340px;
+    padding: 20px 22px;
+  }
+  /* Without any document */
+  .welcome:not(:has(.welcome-newest)) .welcome-name {
+    grid-column: 1 / -1;
+  }
+  .welcome .metric-row {
+    --number: 44px;
+    --metric-space: 14px;
+    grid-column: 1 / -1;
+    grid-auto-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.7fr);
+  }
+}
+
+/* All in one row */
+@media (min-width: 1000px) {
+  .welcome {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr) minmax(0, 1.36fr);
+    gap: 16px;
+    min-height: 214px;
+    padding: 18px 20px;
+  }
+  .welcome .metric-row {
+    --number: 42px;
+    --band: 38px;
+    --metric-space: 10px;
+    grid-column: auto;
+    grid-auto-columns: minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 1.5fr);
+  }
+  .welcome-name {
+    --smallest: 44px;
+  }
+  .welcome:not(:has(.welcome-newest)) {
+    .welcome-name {
+      grid-column: 1;
+    }
+    .welcome .metric-row {
+      grid-column: 2 / -1;
+    }
+  }
+}
+
+@media (min-width: 1200px) {
+  .welcome {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: 22px;
+  }
+  .welcome-name {
+    --smallest: 48px;
+  }
+  .welcome .metric-row {
+    --number: 50px;
+  }
+  /* Behind the sleeve and the posters */
+  .welcome-star {
+    position: absolute;
+    bottom: -17px;
+    left: 56.5%;
+    z-index: -1;
+    display: block;
+    width: 92px;
+    rotate: 10deg;
+  }
+}
+
+@media (min-width: 1400px) {
+  .welcome .metric-row {
+    --number: 58px;
+  }
+}

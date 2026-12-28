@@ -1,0 +1,14 @@
+.icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+.icon.size-m {
+  width: 24px;
+  height: 24px;
+}
+.icon.size-l {
+  width: 56px;
+  height: 56px;
+  stroke-width: 1;
+}

@@ -1,0 +1,28 @@
+/* TextInput, TextArea and Select */
+.input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--input-height);
+  padding: 0 12px;
+  border: var(--line-width) solid var(--input-line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+.input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.input.quiet {
+  border-color: transparent;
+  background: none;
+}
+.input.area {
+  padding-block: 10px;
+  resize: vertical;
+}
+.input.select {
+  width: auto;
+}

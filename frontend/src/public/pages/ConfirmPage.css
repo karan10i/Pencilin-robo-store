@@ -1,0 +1,10 @@
+.next-steps {
+  display: grid;
+  gap: 8px;
+  padding-left: 22px;
+  list-style: disc;
+}
+.next-steps li::marker {
+  content: "■  ";
+  font-size: 12px;
+}

@@ -1,0 +1,179 @@
+/* What the list and the grid share, and the list. The grid is in ItemGrid.css. */
+.items {
+  --sleeve: var(--white-paper);
+}
+.items li {
+  position: relative;
+}
+.items li.ticked {
+  --sleeve: #effbc0;
+}
+.items li:has(a:focus-visible) {
+  outline: 4px solid var(--cobalt);
+  outline-offset: 3px;
+}
+.items a {
+  color: var(--ink);
+  font-weight: 650;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.items a:focus-visible {
+  outline: none;
+}
+/* The name link covers the whole item, so a click anywhere opens it. The buttons lie on top. */
+.items li a::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+.items :is(.checkbox, .item-more) {
+  position: relative;
+  z-index: 1;
+}
+.items .checkbox {
+  width: 44px;
+  height: 44px;
+}
+.items .picture > * {
+  position: absolute;
+}
+.items .strip {
+  display: grid;
+  place-content: center;
+}
+.item-folder {
+  display: block;
+}
+
+/* The three papers that pockets are sewn from. Not the colours of the documents. */
+.items .pocket {
+  background: var(--pocket);
+}
+.items .folder {
+  --pocket: var(--dots), var(--pink);
+}
+.items .folder:nth-child(3n + 2) {
+  --check: rgb(120 170 0 / 0.35) 50%, transparent 0;
+  --pocket: linear-gradient(90deg, var(--check)) 0 0 / 16px 16px, linear-gradient(var(--check)) 0 0 / 16px 16px, var(--lime);
+}
+.items .folder:nth-child(3n) {
+  --pocket: repeating-linear-gradient(-45deg, rgb(26 67 204 / 0.22) 0 5px, transparent 0 12px), #8fdcf0;
+}
+.items .folder .disc {
+  --type: #c3ccd9;
+}
+
+/* --- List: a sheet with a small sleeve or pocket on each line --- */
+.items.list {
+  background: var(--white-paper);
+  box-shadow: var(--shadow);
+}
+.items.list li {
+  display: grid;
+  align-items: center;
+  border-bottom: 1px solid #cfd5e4;
+}
+.items.list li:last-child {
+  border: 0;
+}
+.items.list li:hover {
+  background: #edf1fc;
+}
+.items.list li.ticked {
+  background: var(--sleeve);
+  box-shadow: inset 5px 0 0 var(--cobalt);
+}
+.items.list .checkbox {
+  grid-column: 1;
+}
+.items.list .item-size {
+  margin-right: var(--s3);
+}
+
+.items.list .picture {
+  position: relative;
+  grid-column: 2;
+  width: 60px;
+  height: 34px;
+  isolation: isolate;
+}
+.items.list .disc {
+  --disc: 32px;
+  top: 1px;
+  right: 0;
+  z-index: -1;
+}
+.items.list .strip {
+  inset: 0 13px 0 0;
+  background: var(--type);
+  box-shadow: 1px 1px 2px rgb(16 20 46 / 0.45);
+}
+.items.list .file-type {
+  font-size: 11.5px;
+  letter-spacing: -0.02em;
+}
+.items.list .paper {
+  display: none;
+}
+.items.list .folder .disc {
+  --disc: 26px;
+  top: 0;
+  right: 17px;
+}
+.items.list .pocket {
+  inset: 9px 3px 0 0;
+  box-shadow: 0 1px 2px rgb(16 20 46 / 0.45);
+  outline: 1.5px dashed rgb(16 20 46 / 0.6);
+  outline-offset: -4px;
+}
+
+/* On phones the size and the date go below the name. */
+@media (max-width: 639px) {
+  .items.list li {
+    grid-template: auto auto / 44px 74px auto 1fr 44px;
+    min-height: 60px;
+    padding: 6px 0;
+  }
+  .items.list :is(.checkbox, .picture, .item-more) {
+    grid-row: 1 / 3;
+  }
+  .items.list .item-text {
+    grid-column: 3 / 5;
+  }
+  .items.list .item-size {
+    grid-column: 3;
+  }
+  .items.list .item-date {
+    grid-column: 4;
+  }
+  .items.list .item-more {
+    grid-column: 5;
+  }
+}
+@media (min-width: 640px) {
+  .items.list li {
+    grid-template-columns: 52px 78px minmax(0, 1fr) 96px 130px 52px;
+    column-gap: var(--s1);
+    min-height: 56px;
+    padding: 4px 0;
+  }
+  .items.list li > * {
+    grid-row: 1;
+  }
+  .items.list .item-text {
+    grid-column: 3;
+  }
+  .items.list .item-size {
+    grid-column: 4;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+  .items.list .item-date {
+    grid-column: 5;
+    text-align: right;
+  }
+  .items.list .item-more {
+    grid-column: 6;
+  }
+}

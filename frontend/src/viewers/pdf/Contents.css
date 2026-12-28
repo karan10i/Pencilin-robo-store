@@ -1,0 +1,45 @@
+/* Beside the pages, or over them on a phone */
+.collage {
+  .v-contents {
+    width: 290px;
+    overflow-y: auto;
+    border-right: 1px solid var(--bar-line);
+    background: var(--surface);
+  }
+  .v-contents header {
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--s2) var(--s2) var(--s1) var(--s4);
+    background: var(--surface);
+  }
+  .v-contents ol {
+    padding: 0 var(--s2) var(--s2);
+  }
+  .v-contents ol ol {
+    padding: 0 0 0 var(--s4);
+  }
+  .v-contents li .button {
+    justify-content: flex-start;
+    width: 100%;
+    padding: var(--s2);
+    border: 0;
+    border-radius: 10px;
+    line-height: 1.35;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 799px) {
+    .v-contents {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      width: auto;
+      border: 0;
+    }
+  }
+}

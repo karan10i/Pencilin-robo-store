@@ -1,0 +1,31 @@
+/* The quiet ones are silver keys beside the gel one. */
+.add-buttons .button.quiet {
+  border-color: var(--key-line);
+  background: var(--key);
+  box-shadow: inset 0 -3px 5px rgb(18 32 90 / 0.14), 0 2px 0 var(--key-lip), 0 5px 8px rgb(16 20 46 / 0.24);
+}
+.add-buttons .button.quiet:hover {
+  background: var(--key-hover);
+}
+.add-buttons .button.quiet:active {
+  box-shadow: inset 0 3px 6px rgb(18 32 90 / 0.35);
+}
+
+@media (max-width: 479px) {
+  .add-buttons {
+    gap: 6px;
+  }
+  .add-buttons .button {
+    flex: 1 0 auto;
+    padding-inline: 9px;
+    font-size: 14px;
+  }
+  .add-buttons .button.quiet .icon {
+    display: none;
+  }
+}
+@media (max-width: 379px) {
+  .add-buttons .button .icon {
+    display: none;
+  }
+}

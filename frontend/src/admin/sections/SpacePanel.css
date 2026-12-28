@@ -1,0 +1,27 @@
+.space-panel {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 16px 40px;
+  margin-top: 24px;
+}
+.space-panel .places {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 24px;
+  letter-spacing: normal;
+  line-height: 1.1;
+}
+.space-panel .places strong {
+  font-size: 80px;
+  font-weight: inherit;
+  line-height: 0.9;
+}
+.space-panel .meter {
+  margin-bottom: 8px;
+}
+@media (max-width: 860px) {
+  .space-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

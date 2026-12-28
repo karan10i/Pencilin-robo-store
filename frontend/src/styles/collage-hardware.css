@@ -1,0 +1,158 @@
+/* What the collage does to the components that one presses or reads off: buttons, fields, meters, menus. */
+.collage {
+  /* --- Keys and gel buttons --- */
+  .button {
+    border-radius: 999px;
+    white-space: nowrap;
+    transition: translate 0.08s, box-shadow 0.08s, filter 0.12s, background-color 0.12s;
+  }
+  .button.solid {
+    --face: var(--key);
+    --edge: var(--key-line);
+    --lip: var(--key-lip);
+    position: relative;
+    border-color: var(--edge);
+    background: var(--face);
+    box-shadow: inset 0 -3px 5px rgb(18 32 90 / 0.14), 0 2px 0 var(--lip), 0 5px 8px rgb(16 20 46 / 0.24);
+    color: var(--key-ink);
+    isolation: isolate;
+  }
+  /* The reflection of the window on the gel */
+  .button.solid::before {
+    position: absolute;
+    inset: 2px 9px 54%;
+    z-index: -1;
+    border-radius: 999px;
+    background: var(--gloss);
+    content: "";
+  }
+  .button.solid.tone-accent {
+    --face: radial-gradient(70% 60% at 50% 105%, #f2ffb0, transparent), linear-gradient(#a9d80c, #b9e61c 45%, #c9f43a);
+    --edge: #6d8f00;
+    --lip: #5f7d00;
+    --key-ink: var(--night);
+  }
+  .button.solid.tone-danger {
+    --face: radial-gradient(70% 60% at 50% 105%, #e8452f, transparent), linear-gradient(#a3140a, #b3190d);
+    --edge: #6e0c04;
+    --lip: #5e0a03;
+    --key-ink: #ffffff;
+    --gloss: linear-gradient(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.05));
+  }
+  .button.solid:hover:not(:disabled) {
+    filter: brightness(1.05) saturate(1.12);
+  }
+  .button.solid:active:not(:disabled) {
+    box-shadow: inset 0 3px 6px rgb(18 32 90 / 0.35), 0 0 0 var(--lip);
+    translate: 0 2px;
+  }
+  .button.solid:not(.tone-plain):focus-visible {
+    outline-offset: 5px;
+  }
+  .button.quiet {
+    color: var(--ink);
+  }
+  .button.quiet:hover:where(:not(:disabled)) {
+    background: var(--accent-soft);
+  }
+  .button:disabled {
+    filter: saturate(0.2);
+    opacity: 0.45;
+  }
+
+  /* A switch: the chosen key lies in the groove. */
+  .choice-group.switch {
+    padding: 3px;
+    border-radius: 999px;
+    background: #bcc6d5;
+    box-shadow: inset 0 2px 4px rgb(16 28 80 / 0.4), 0 1px 0 #ffffff;
+  }
+  .choice-group.switch .button {
+    min-height: 40px;
+    border: 0;
+    color: #26314f;
+  }
+  .choice-group.switch .button[aria-pressed="true"] {
+    background: var(--key);
+    box-shadow: 0 1px 3px rgb(16 28 80 / 0.5), inset 0 1px 0 #ffffff;
+    color: var(--cobalt);
+  }
+
+  .checkbox input {
+    display: grid;
+    place-content: center;
+    width: 21px;
+    height: 21px;
+    border: 1px solid #56617e;
+    border-radius: 6px;
+    background: linear-gradient(#e3e8ef, #ffffff);
+    box-shadow: inset 0 2px 3px rgb(16 28 80 / 0.3), 0 0 0 1.5px rgb(255 255 255 / 0.75);
+    appearance: none;
+    cursor: pointer;
+  }
+  .checkbox input:is(:checked, :indeterminate) {
+    border-color: #536e00;
+    background: linear-gradient(#e6ff80, #b9e61c 50%, #c9f43a);
+  }
+  .checkbox input:checked::before {
+    width: 6px;
+    height: 12px;
+    margin-top: -3px;
+    border: solid var(--night);
+    border-width: 0 3px 3px 0;
+    content: "";
+    rotate: 42deg;
+  }
+  .checkbox input:indeterminate::before {
+    width: 11px;
+    height: 3px;
+    background: var(--night);
+    content: "";
+  }
+
+  .input {
+    padding-inline: 14px;
+    box-shadow: inset 0 2px 4px rgb(16 28 80 / 0.18);
+  }
+  .input.quiet {
+    box-shadow: none;
+    font-weight: 650;
+  }
+
+  /* A display with a row of bars. One is always left to see. */
+  .meter {
+    --bar: var(--lcd-ink);
+    padding: 4px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--lcd);
+    box-shadow: var(--lcd-shadow);
+  }
+  .meter.tone-warn {
+    --bar: #8a3c00;
+  }
+  .meter.tone-danger {
+    --bar: #b3190d;
+  }
+  .meter > div {
+    min-width: 5px;
+    background: repeating-linear-gradient(90deg, var(--bar) 0 5px, transparent 5px 7px);
+  }
+
+  .menu {
+    padding: 6px;
+    border-color: var(--key-line);
+    border-radius: 18px;
+    background: linear-gradient(#ffffff, #e9edf4);
+  }
+  .menu > .button {
+    min-height: 44px;
+  }
+  .menu .icon {
+    color: inherit;
+  }
+  .menu > .button:not(:disabled):is(:hover, :focus-visible) {
+    background: linear-gradient(#4a72ee, var(--cobalt) 50%, #1538b0);
+    color: #ffffff;
+  }
+}

@@ -1,0 +1,35 @@
+/* The blocks touch each other and the edges of the page, so they only have lines between them. */
+.facts {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 1.25fr;
+  border-bottom: var(--line-width) solid var(--line);
+}
+.facts > .card {
+  align-content: end;
+  gap: 12px;
+  min-height: 240px;
+  padding: 28px var(--gutter) 32px 32px;
+  border-width: 0 0 0 var(--line-width);
+}
+.facts > .card:first-child {
+  padding-left: var(--gutter);
+  border-left: 0;
+}
+.facts .huge {
+  font-size: clamp(64px, 9vw, 128px);
+  line-height: 0.9;
+}
+@media (max-width: 860px) {
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .facts > .card,
+  .facts > .card:first-child {
+    min-height: 0;
+    padding: 28px var(--gutter);
+    border-left: 0;
+  }
+  .facts > .card + .card {
+    border-top-width: var(--line-width);
+  }
+}

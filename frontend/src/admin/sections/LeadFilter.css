@@ -1,0 +1,20 @@
+.lead-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 32px;
+  margin: 44px 0 16px;
+}
+.lead-filter .search-box {
+  flex: 1 1 260px;
+  max-width: 420px;
+}
+@media (max-width: 860px) {
+  .lead-filter .search-box {
+    max-width: none;
+  }
+  .lead-filter + .choice-group .button {
+    flex-basis: 40%;
+  }
+}

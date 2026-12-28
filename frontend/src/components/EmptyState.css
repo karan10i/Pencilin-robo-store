@@ -1,0 +1,6 @@
+.empty-state {
+  display: grid;
+  gap: 12px;
+  padding: var(--empty-padding);
+  overflow-wrap: anywhere;
+}

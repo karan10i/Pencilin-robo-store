@@ -1,0 +1,15 @@
+.site-footer {
+  --focus: var(--surface);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 40px;
+  padding: 28px var(--gutter);
+  background: var(--ink);
+  color: var(--surface);
+}
+.site-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}

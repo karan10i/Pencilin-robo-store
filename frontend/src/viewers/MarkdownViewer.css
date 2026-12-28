@@ -1,0 +1,85 @@
+.collage {
+  .v-markdown {
+    min-height: 100%;
+    padding: var(--s5) max(var(--s4), calc(50% - 360px)) var(--s6);
+    background: var(--surface);
+    line-height: 1.6;
+    overflow-wrap: break-word;
+  }
+  .v-markdown > :first-child {
+    margin-top: 0;
+  }
+  .v-markdown :is(h1, h2, h3, h4, h5, h6) {
+    margin: 1.5em 0 0.5em;
+    line-height: 1.25;
+  }
+  .v-markdown :is(h1, h2, h3) {
+    font-family: var(--font-heading);
+  }
+  .v-markdown h1 {
+    font-size: 1.75rem;
+  }
+  .v-markdown h2 {
+    font-size: 1.375rem;
+  }
+  .v-markdown h3 {
+    font-size: 1.125rem;
+  }
+  .v-markdown :is(h4, h5, h6) {
+    font-size: 1rem;
+  }
+  .v-markdown :is(p, ul, ol, table, pre, blockquote) {
+    margin-block: 0 var(--s4);
+  }
+  .v-markdown :is(li > p, li > ul, li > ol) {
+    margin-block: 0;
+  }
+  .v-markdown :is(ul, ol) {
+    padding-left: 1.6em;
+  }
+  .v-markdown ul {
+    list-style: disc;
+  }
+  .v-markdown ol {
+    list-style: decimal;
+  }
+  .v-markdown a[href] {
+    color: var(--accent);
+  }
+  .v-markdown :is(code, kbd) {
+    padding: 0.1em 0.3em;
+    border-radius: 4px;
+    background: var(--sunken);
+    font: 0.875em var(--mono);
+  }
+  .v-markdown pre {
+    padding: var(--s3) var(--s4);
+    overflow-x: auto;
+    border-radius: var(--radius);
+    background: var(--sunken);
+  }
+  .v-markdown pre code {
+    padding: 0;
+    background: none;
+  }
+  .v-markdown blockquote {
+    margin-inline: 0;
+    padding-left: var(--s4);
+    border-left: 3px solid var(--line);
+    color: var(--muted);
+  }
+  .v-markdown table {
+    display: block; /* so that a wide table scrolls by itself */
+    overflow-x: auto;
+    border-collapse: collapse;
+  }
+  .v-markdown :is(th, td) {
+    min-width: 12ch;
+    padding: var(--s1) var(--s3);
+    border: 1px solid var(--line);
+  }
+  .v-markdown hr {
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+}

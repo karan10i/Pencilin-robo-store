@@ -1,0 +1,76 @@
+.skip {
+  position: absolute;
+  top: -100px;
+  left: var(--s2);
+  z-index: 10;
+  padding: var(--s2) var(--s3);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.skip:focus {
+  top: var(--s2);
+}
+
+.album {
+  /* How much of the pile sticks out on the right, and how wide the binding on the left is. */
+  --edge: 14px;
+  --binding: 0px;
+  position: relative;
+  min-height: 100dvh;
+  padding: 0 var(--edge) 0 var(--binding);
+  isolation: isolate;
+}
+
+.client-main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 18px 16px 72px;
+}
+.client-main:focus {
+  outline: none;
+}
+
+@media (min-width: 800px) {
+  .album {
+    --edge: 34px;
+    --binding: 40px;
+  }
+  .client-main {
+    padding: 22px 24px 80px;
+  }
+}
+
+/* The title and the buttons share a line where there is room. */
+@media (min-width: 1000px) {
+  .client-main:has(> .add-buttons) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: start;
+    align-items: center;
+  }
+  .client-main:has(> .add-buttons) > :not([aria-label="Folder"], .add-buttons) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1200px) {
+  .album {
+    --edge: 88px;
+    --binding: 56px;
+  }
+  .client-main {
+    gap: 18px;
+    padding: 22px 32px 88px 30px;
+  }
+}
+
+/* When a page has nothing to show: on a paper of its own in the middle */
+.client-main > .empty-state:not(.titled) {
+  place-self: center;
+  width: min(520px, 100%);
+  background: var(--white-paper);
+  box-shadow: var(--shadow);
+}

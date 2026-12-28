@@ -1,0 +1,200 @@
+/* The look of the client area: a scrapbook somebody kept in 2001. This file: colours, fonts and materials. What
+   they do to the components is in the two files imported first.
+
+   Paper     holds things: the page, sleeves, pockets, dialogs. Flat, printed, torn or sewn.
+   Hardware  is what you press or read off: keys, gel buttons, displays, discs. Moulded, shiny, rounded.
+   Posters   are the numbers (components/Metric.css). No gloss, no paper, thick black rules.
+   The light comes from above: hardware has a bright upper edge and a lip below it, paper has a soft shadow.
+
+   What the colours mean:
+     cobalt     Word, and the cover of the album        lime    what to press, and what you selected
+     tangerine  PDF                                     pink    the person, and decoration */
+@import "./collage-paper.css";
+@import "./collage-hardware.css";
+@import "@fontsource/anton/latin.css";
+@import "@fontsource/anton/latin-ext.css";
+@import "@fontsource/michroma/latin-400.css";
+@import "@fontsource/michroma/latin-ext-400.css";
+@import "@fontsource/silkscreen/latin-400.css";
+@import "@fontsource/silkscreen/latin-ext-400.css";
+@import "@fontsource-variable/instrument-sans/index.css";
+
+html:has(.collage) {
+  background: #1a43cc; /* seen when a page is pulled past its end */
+}
+
+.collage {
+  --cobalt: #1a43cc;
+  --cobalt-dark: #0d2782;
+  --tangerine: #ff7d1f;
+  --pink: #ff6fb0;
+  --lime: #c4f02a;
+  --ice: #b5e8f4;
+  --newsprint: #f4efe3;
+  --white-paper: #fffefa;
+  --night: #10142e; /* the ink */
+
+  /* Printed on paper */
+  --dots: radial-gradient(rgb(16 20 46 / 0.2) 1.3px, transparent 1.7px) 0 0 / 6px 6px;
+  --graph-white:
+    linear-gradient(rgb(255 255 255 / 0.17) 1px, transparent 1px) 0 0 / 11px 11px,
+    linear-gradient(90deg, rgb(255 255 255 / 0.17) 1px, transparent 1px) 0 0 / 11px 11px;
+
+  /* Masks that tear off one side of a paper */
+  --torn-bottom: linear-gradient(#000 0 0) top / 100% calc(100% - 13px) no-repeat, url("./torn-bottom.svg") bottom / 600px 14px repeat-x;
+  --torn-right: linear-gradient(#000 0 0) left / calc(100% - 15px) 100% no-repeat, url("./torn-right.svg") right / 16px 770px repeat-y;
+
+  /* Hardware */
+  --key: linear-gradient(#ffffff, #eef1f6 46%, #ced6e2 54%, #edf1f6);
+  --key-hover: linear-gradient(#ffffff, #f8fafc 46%, #e0e6ef 54%, #f8fafc);
+  --key-ink: var(--night);
+  --key-line: #7685a0;
+  --key-lip: #66748e;
+  --chrome: linear-gradient(#fdfeff, #b9c3d3 30%, #f7f9fc 48%, #8492aa 56%, #d9e0ea 84%, #f6f8fb);
+  --gloss: linear-gradient(rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.12));
+  --lcd: linear-gradient(#9fdcee, #c1eff8);
+  --lcd-ink: #0a2158;
+  --lcd-shadow: inset 0 2px 5px rgb(4 24 72 / 0.5), inset 0 0 0 1px #2f6f91;
+
+  /* What the components ask for, in the same order as brutal.css */
+  --bg: var(--newsprint);
+  --surface: var(--white-paper);
+  --ink: var(--night);
+  --muted: #4c5069;
+  --line: #c9c4b8;
+  --input-line: #6d7692;
+  --accent: var(--cobalt);
+  --focus: var(--cobalt);
+  --backdrop: rgb(10 16 52 / 0.62);
+
+  --font: "Instrument Sans Variable", system-ui, "Noto Sans", sans-serif;
+  --font-heading: "Michroma", "Instrument Sans Variable", "Noto Sans", sans-serif;
+  --font-lcd: "Silkscreen", ui-monospace, monospace;
+  --font-number: "Anton", Impact, "Noto Sans", sans-serif;
+  --text-s: 14px;
+  --text-l: 20px;
+  --heading-s: 16px;
+  --heading-m: 18px;
+  --heading-l: 21px;
+  --heading-xl: clamp(25px, 2.5vw, 34px);
+  --heading-weight: 400;
+  --heading-leading: 1.3;
+  --button-weight: 650;
+  --label-weight: 650;
+
+  --line-width: 1px;
+  --card-line-width: 0px;
+  --radius: 10px;
+  --shadow: 0 1px 0 rgb(16 20 46 / 0.32), 0 2px 3px rgb(16 20 46 / 0.2), 0 8px 14px -4px rgb(16 20 46 / 0.28);
+  --shadow-l: 0 1px 0 rgb(16 20 46 / 0.32), 0 6px 10px rgb(16 20 46 / 0.24), 0 24px 44px -8px rgb(16 20 46 / 0.48);
+
+  --control-height: 44px;
+  --control-height-s: 40px;
+  --control-height-l: 52px;
+  --input-height: 44px;
+  --meter-height: 20px;
+  --button-space: 18px;
+  --button-gap: 10px;
+  --field-gap: 6px;
+  --form-gap: 18px;
+  --card-gap: 14px;
+  --card-padding-s: 14px 18px;
+  --card-padding: 24px;
+  --card-padding-l: 32px;
+  --empty-padding: 36px 20px;
+  --dialog-width: 500px;
+  --dialog-buttons: flex-end;
+
+  /* Only this look has these. */
+  --sunken: #dcdbd9;
+  --accent-soft: #e5f7a3;
+  --danger: #ad1408;
+  --warn: #8a3c00;
+  --black: #0b0b0b; /* of the posters */
+  --rule: 4px solid var(--black);
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 40px;
+  --page-width: 992px; /* a page of a document at a comfortable size */
+
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--ink);
+  color-scheme: light;
+  accent-color: var(--cobalt);
+  font: 16px/1.5 var(--font);
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Tones: the colour, the text on it, and a darker one for text of that tone on paper. */
+.collage {
+  .tone-plain {
+    --tone: var(--surface);
+    --on-tone: var(--ink);
+  }
+  .tone-accent {
+    --tone: var(--lime);
+    --on-tone: var(--night);
+    --tone-text: var(--accent);
+  }
+  .tone-good {
+    --tone: var(--accent-soft);
+    --on-tone: var(--night);
+    --tone-text: #0b6446;
+  }
+  .tone-warn {
+    --tone: var(--tangerine);
+    --on-tone: var(--night);
+    --tone-text: var(--warn);
+  }
+  .tone-danger {
+    --tone: #b3190d;
+    --on-tone: #ffffff;
+    --tone-text: var(--danger);
+  }
+  .tone-info {
+    --tone: var(--ice);
+    --on-tone: var(--night);
+    --tone-text: var(--accent);
+  }
+
+  /* The two kinds of documents: a colour, what stands on it, and what is printed on it. */
+  [data-type] {
+    --type: var(--night);
+    --on-type: #ffffff;
+    --print: var(--graph-white);
+  }
+  [data-type="PDF"] {
+    --type: var(--tangerine);
+    --on-type: var(--night);
+    --print: var(--dots);
+  }
+  [data-type="Word"] {
+    --type: var(--cobalt);
+  }
+}
+
+/* Plain elements. Weak on purpose, so that every component can say otherwise. */
+:where(.collage) a {
+  color: var(--accent);
+}
+:where(.collage) :focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collage :is(*, ::before, ::after) {
+    animation-iteration-count: 1 !important;
+  }
+}

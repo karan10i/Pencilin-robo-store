@@ -1,0 +1,24 @@
+/* The face, from the middle: the hole, clear plastic, the printed ring, the clear edge of it, and then the silver
+   with its two sectors of rainbow. The fine rings are the tracks. It is set for the whole collage, and again on
+   each disc, where --type is the colour of its document. */
+.collage,
+.disc {
+  --disc-face:
+    radial-gradient(closest-side, #9aa7bb 15%, #f3f6fa 16% 22%, #b4bfcf 23%, var(--type, #c4f02a) 24% 34%, #dfe5ed 35% 38%, #8b98ae 39%, transparent 40% 97%, #7f8da5 99%),
+    repeating-radial-gradient(circle closest-side, rgb(255 255 255 / 0.16) 0 1%, transparent 1% 2.4%),
+    conic-gradient(
+      from 28deg,
+      #dfe5ee, #ffffff 5%, #aeb9ca 11%, #74dcf0 16%, #9af0a0 19%, #fff27a 22%, #ffa98a 25%, #ff9ad8 28%, #a9a8f5 32%, #b7c2d2 37%,
+      #e6ebf2 47%, #ffffff 54%, #aeb9ca 61%, #74dcf0 66%, #9af0a0 69%, #fff27a 72%, #ffa98a 75%, #ff9ad8 78%, #a9a8f5 82%, #b7c2d2 87%, #dfe5ee
+    );
+}
+
+.disc {
+  display: block;
+  flex: none;
+  width: var(--disc);
+  height: var(--disc);
+  border-radius: 50%;
+  background: var(--disc-face);
+  mask: radial-gradient(closest-side, transparent 13%, #000 14%);
+}

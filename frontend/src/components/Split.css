@@ -1,0 +1,28 @@
+.split {
+  --focus: var(--on-tone);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
+  align-content: start;
+  gap: 32px clamp(24px, 6vw, 96px);
+  padding: clamp(28px, 6vw, 88px) var(--gutter);
+  background: var(--tone);
+  color: var(--on-tone);
+}
+.split-intro {
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  max-width: 640px;
+  font-size: var(--text-l);
+}
+.split-card {
+  align-self: start;
+}
+.split-card > p:empty {
+  display: none; /* a status that has nothing to say yet */
+}
+@media (max-width: 860px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

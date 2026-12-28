@@ -1,0 +1,19 @@
+.dialog {
+  width: min(var(--dialog-width), 100vw - 24px);
+  max-height: calc(100dvh - 24px);
+  padding: 28px;
+  border: var(--card-line-width) solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-l);
+  overflow-wrap: anywhere;
+}
+.dialog::backdrop {
+  background: var(--backdrop);
+}
+.dialog > :not(:first-child) {
+  margin-top: var(--form-gap);
+}
+.dialog .button-row {
+  justify-content: var(--dialog-buttons);
+}

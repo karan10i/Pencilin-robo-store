@@ -1,0 +1,62 @@
+/* The cupboard stands on the line under the hero. */
+.cupboard {
+  display: block;
+  align-self: end;
+  justify-self: center;
+  width: 100%;
+  max-width: 720px;
+  margin-top: 28px;
+}
+.cupboard .line {
+  stroke: var(--ink);
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+.cupboard .ink {
+  fill: var(--ink);
+}
+.cupboard .white {
+  fill: #ffffff;
+}
+.cupboard .steel {
+  fill: #2f9a76;
+}
+.cupboard .panel {
+  fill: #58b993;
+}
+.cupboard .inside {
+  fill: #0d4a38;
+}
+.cupboard .shelf {
+  stroke: var(--ink);
+  stroke-width: 9;
+}
+.cupboard .string {
+  stroke: var(--ink);
+  stroke-width: 5;
+}
+.cupboard .writing {
+  stroke: var(--ink);
+  stroke-width: 7;
+}
+.cupboard text {
+  fill: var(--ink);
+  font: 400 23px var(--font-heading);
+}
+.cupboard text.on-blue {
+  fill: #ffffff;
+}
+.cupboard .buff {
+  fill: var(--buff);
+}
+.cupboard .red {
+  fill: var(--red);
+}
+.cupboard .blue {
+  fill: var(--blue);
+}
+@media (max-width: 860px) {
+  .cupboard {
+    margin-top: 0;
+  }
+}

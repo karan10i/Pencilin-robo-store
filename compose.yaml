@@ -1,0 +1,15 @@
+# Runs the app with mock storage, to try it out: docker compose up --build
+services:
+  web:
+    build: .
+    init: true
+    ports: ["127.0.0.1:8000:8000"]
+    env_file: .env
+    environment:
+      DATA_DIR: /data
+      LOG_DIR: /data/logs
+    volumes: ["web:/data"]
+    tmpfs: ["/tmp:size=512m,mode=1777"]      # converted previews stay in memory
+
+volumes:
+  web:

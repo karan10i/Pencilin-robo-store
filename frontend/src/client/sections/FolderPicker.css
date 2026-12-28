@@ -1,0 +1,42 @@
+.folder-list {
+  min-width: 0;
+  max-height: 260px;
+  margin-inline: 0;
+  padding: var(--s1);
+  border: 1px solid var(--input-line);
+  border-radius: var(--radius);
+  overflow-y: auto;
+}
+/* Only for screen readers. */
+.folder-list legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.folder-list label {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  min-height: 44px;
+  padding: var(--s2);
+  border-radius: var(--radius);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.folder-list label:hover {
+  background: #edf1fc;
+}
+.folder-list label:has(:checked) {
+  background: var(--accent-soft);
+  font-weight: 650;
+}
+.folder-list input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+.folder-list span {
+  min-width: 0;
+}

@@ -1,0 +1,154 @@
+/* The bar at the bottom of the reader: a silver strip, with the number of the page on a display. */
+.collage {
+  .v-reader .v-bar {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: var(--s2);
+    padding: 5px 12px;
+    border-color: var(--bar-line);
+    background: var(--bar);
+  }
+  .v-progress {
+    position: absolute;
+    top: -5px;
+    left: 0;
+    height: 5px;
+    background: var(--progress, var(--cobalt));
+    transition: width 0.2s;
+  }
+
+  .v-tools {
+    display: flex;
+    gap: 4px;
+  }
+  .v-tools [aria-expanded="true"] {
+    background: var(--lime);
+    color: var(--night);
+  }
+
+  .v-page {
+    padding: 0 16px;
+    border-radius: 9px;
+    background: var(--lcd);
+    box-shadow: var(--lcd-shadow);
+    color: var(--lcd-ink);
+    font: 16px/40px var(--font-lcd);
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+  }
+  .v-page .input {
+    display: inline-block;
+    width: 2.8em;
+    min-height: 32px;
+    padding: 0;
+    border: 0;
+    border-bottom: 2px solid;
+    border-radius: 3px 3px 0 0;
+    background: none;
+    box-shadow: none;
+    color: inherit;
+    font: inherit;
+    line-height: 30px;
+    text-align: center;
+  }
+
+  /* The size and the paper: a part of the bar, or on phones a popover above it */
+  .v-options {
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+    width: auto;
+    margin: 0;
+    color: inherit;
+  }
+  .v-fit {
+    border: 0;
+  }
+  .v-papers {
+    gap: var(--s1);
+  }
+  .v-papers .button {
+    gap: var(--s2);
+    min-width: 40px;
+    padding: 0;
+    border: 0;
+  }
+  .v-papers .button[aria-pressed="true"] {
+    min-width: 36px;
+  }
+  .v-papers .button::before {
+    width: 24px;
+    height: 24px;
+    border: 1px solid var(--input-line);
+    border-radius: 50%;
+    box-shadow: inset 0 -3px 4px rgb(16 28 80 / 0.16);
+    content: "";
+  }
+  .v-papers [data-value="white"]::before {
+    background: #fff;
+  }
+  .v-papers [data-value="warm"]::before {
+    background: #f1e2bf;
+  }
+  .v-papers [data-value="night"]::before {
+    background: #1b1f30;
+  }
+  .v-papers [aria-pressed="true"]::before {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  @media (min-width: 800px) {
+    .v-options-button {
+      display: none;
+    }
+    .v-options {
+      position: static;
+      justify-content: flex-end;
+      padding: 0;
+      border: 0;
+      background: none;
+    }
+    .v-options :is(.v-fit, .v-papers) span {
+      display: none;
+    }
+  }
+
+  @media (max-width: 799px) {
+    .v-options-button {
+      justify-self: end;
+    }
+    .v-options {
+      position: fixed;
+      inset: auto var(--s2) 60px;
+      padding: var(--s3);
+      border: 1px solid var(--bar-line);
+      border-radius: 18px;
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-l);
+    }
+    .v-options:not(:popover-open) {
+      display: none;
+    }
+    .v-options:popover-open {
+      display: grid;
+      grid-template-columns: auto auto;
+      gap: var(--s3);
+      justify-content: space-between;
+    }
+    .v-papers {
+      grid-column: 1 / -1;
+      justify-content: space-between;
+    }
+    .v-papers .button {
+      flex: 1;
+    }
+  }
+  @media (max-width: 639px) {
+    .v-page .input {
+      min-height: 40px;
+    }
+  }
+}

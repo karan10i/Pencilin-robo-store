@@ -1,0 +1,171 @@
+/* The grid: sleeves and pockets in strict rows. Nothing is tilted, and all names look the same. */
+.items.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 18px 14px;
+  padding-top: 6px;
+}
+.items.grid li {
+  --mouth: 42px; /* where the paper begins, below what sticks out of it */
+  --disc: 132px;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  grid-template-rows: var(--mouth) 48px 1fr auto;
+  min-height: 212px;
+  isolation: isolate; /* keeps the picture, which lies at z-index -1, inside the item */
+  filter: drop-shadow(0 1px 0 rgb(16 20 46 / 0.36)) drop-shadow(0 4px 4px rgb(16 20 46 / 0.24));
+}
+
+.items.grid .checkbox {
+  grid-area: 2 / 1;
+}
+.items.grid .item-more {
+  grid-area: 2 / 3;
+  color: var(--on-type, var(--ink));
+}
+.items.grid .item-more:hover {
+  background: rgb(0 0 0 / 0.22);
+}
+.items.grid .item-text {
+  grid-area: 3 / 1 / 4 / -1;
+  padding: 14px 14px 6px;
+  font-size: 16px;
+  line-height: 1.32;
+}
+.items.grid .item-text a {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.items.grid :is(.item-size, .item-date) {
+  grid-area: 4 / 1 / 5 / -1;
+  align-self: end;
+  padding: 0 14px 11px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.items.grid .item-size {
+  text-align: right;
+}
+
+.items.grid .picture {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.items.grid .ticked .picture {
+  outline: 4px solid var(--cobalt);
+  outline-offset: 4px;
+}
+.items.grid .disc {
+  top: 3px;
+  left: calc(50% - var(--disc) / 2);
+  rotate: -80deg; /* one of its rainbows shows */
+  transition: translate 0.25s cubic-bezier(0.2, 0.7, 0.2, 1), rotate 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.items.grid li:is(:hover, :focus-within) .disc {
+  rotate: -30deg;
+  translate: 0 -9px;
+}
+
+/* --- A sleeve: white paper, with a torn strip that says what is on the disc --- */
+.items.grid .sleeve .picture::after {
+  position: absolute;
+  inset: var(--mouth) 0 0;
+  z-index: -1;
+  background: var(--sleeve);
+  content: "";
+}
+.items.grid .sleeve .disc {
+  z-index: -2;
+}
+.items.grid .strip {
+  inset: var(--mouth) 0 auto;
+  height: 56px;
+  padding-bottom: 9px;
+  background: var(--print), var(--type);
+  mask: var(--torn-bottom);
+}
+/* Neighbours are not torn the same way. */
+.items.grid li:nth-child(3n) .strip {
+  mask-position: top, bottom 0 left -210px;
+}
+.items.grid li:nth-child(3n + 1) .strip {
+  mask-position: top, bottom 0 left -380px;
+}
+.items.grid .file-type {
+  font-size: 19px;
+}
+
+/* --- A pocket: sewn onto the page, with a hole for the thumb. A disc and two papers stick out. --- */
+.items.grid .pocket {
+  inset: var(--mouth) 0 0;
+  z-index: 1;
+  outline: 2px dashed rgb(16 20 46 / 0.62);
+  outline-offset: -7px;
+  mask: radial-gradient(circle 22px at 50% -5px, transparent 97%, #000);
+}
+/* It is darker inside. */
+.items.grid .folder .picture::after {
+  position: absolute;
+  top: calc(var(--mouth) - 14px);
+  left: 14%;
+  width: 70%;
+  height: 34px;
+  background: linear-gradient(transparent, rgb(16 20 46 / 0.55));
+  content: "";
+}
+.items.grid .folder .disc {
+  --disc: 104px;
+  top: 6px;
+  right: 6%;
+  left: auto;
+}
+.items.grid .paper {
+  top: 12px;
+  left: 9%;
+  width: 48%;
+  height: 60px;
+  background: var(--graph-white), var(--cobalt);
+  rotate: -2.5deg;
+  transition: translate 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.items.grid .disc + .paper {
+  top: 20px;
+  left: 20%;
+  width: 52%;
+  background: repeating-linear-gradient(transparent 0 6px, #b9bdca 6px 7.5px) 12px 3px / 58% 18px no-repeat, #ffffff;
+  box-shadow: 0 0 3px rgb(16 20 46 / 0.45);
+  rotate: 1.5deg;
+}
+.items.grid .folder:is(:hover, :focus-within) .paper {
+  translate: 0 -5px;
+}
+/* Its name and date are on a label. */
+.items.grid .folder .item-text {
+  align-self: end;
+  margin: 0 15px;
+  padding: 9px 12px 0;
+  background: var(--sleeve);
+  box-shadow: 0 -1px 0 rgb(16 20 46 / 0.3);
+}
+.items.grid .folder .item-date {
+  margin: 0 15px 16px;
+  padding: 2px 12px 8px;
+  background: var(--sleeve);
+}
+
+@media (min-width: 640px) {
+  .items.grid {
+    grid-template-columns: repeat(auto-fill, minmax(198px, 1fr));
+    gap: 24px 22px;
+  }
+  .items.grid li {
+    --mouth: 46px;
+    --disc: 158px;
+  }
+  .items.grid .folder .disc {
+    --disc: 124px;
+  }
+}
