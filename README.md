@@ -103,6 +103,8 @@ A trial that runs in the browser without a backend: `cd frontend && npm run buil
 `sudo bash pikauvent-app.sh`: it asks its questions and does everything below.
 The storage and the nightly backups are set up by `deploy/pikauvent.sh`. The whole way, step by step: docs/install-on-vps.md.
 
+After that, every merge into `main` puts the new version on the server by itself, once this is set up: docs/auto-deploy.md.
+
 - `SITE_URL` with https, `STORAGE_MODE=sftpgo`, `ENCRYPTION_KEY`, the mail settings, and one worker only: running uploads
   and login limits live in the app's memory.
 - SFTPGo needs `SFTPGO_COMMON__UPLOAD_MODE=1` (otherwise a "Replace" that is cut off loses the old file), and

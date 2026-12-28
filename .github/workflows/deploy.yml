@@ -1,0 +1,91 @@
+# Checks every pull request. After a merge into main it also puts the app on the server.
+# Setting it up: docs/auto-deploy.md
+name: Check and deploy
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One run at a time for each branch, so an older version can't overtake a newer one.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0      # all commits, for the comparison in the last step
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"      # as on the server
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install what the tests need
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends ffmpeg fonts-liberation \
+            libreoffice-writer-nogui libreoffice-calc-nogui libreoffice-impress-nogui
+          pip install -q -r backend/requirements-dev.txt
+          npm ci --prefix frontend
+      - name: Test the backend
+        run: python -m pytest -q
+        working-directory: backend
+      - name: Build and pack the app
+        run: deploy/pack.sh app.tar.xz
+      - uses: actions/upload-artifact@v7
+        with:
+          name: app
+          path: app.tar.xz
+          retention-days: 7
+      - name: Say so if the server scripts changed
+        if: github.event_name == 'push'
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          changed=$(git diff --name-only "$BEFORE" HEAD -- deploy/install.sh deploy/pikauvent.sh deploy/update.sh deploy/auto-deploy.sh | xargs)
+          if [ -n "$changed" ]; then
+            echo "::warning::Changed, but not updated on the server by this deploy: $changed. See docs/auto-deploy.md"
+          fi
+
+  # A job of its own, so that nothing installed above ever sees the key of the server.
+  deploy:
+    needs: check
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: app
+      - name: Send the app to the server
+        env:
+          DEPLOY_ACCESS: ${{ secrets.DEPLOY_ACCESS }}      # line 1: address, line 2: the server's key, then our key
+        run: |
+          if [ -z "$DEPLOY_ACCESS" ]; then
+            echo "::warning::Not deployed: the secret DEPLOY_ACCESS is missing. See docs/auto-deploy.md"
+            exit 0
+          fi
+          umask 077
+          access=$(printf '%s\n' "$DEPLOY_ACCESS" | tr -d '\r')
+          address=$(printf '%s\n' "$access" | sed -n 1p)
+          echo "::add-mask::$address"
+          echo "$address $(printf '%s\n' "$access" | sed -n 2p)" > "$RUNNER_TEMP/known"
+          printf '%s\n' "$access" | sed 1,2d > "$RUNNER_TEMP/key"
+          ssh -T -i "$RUNNER_TEMP/key" -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=15 \
+            -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$RUNNER_TEMP/known" \
+            "pikauvent-deploy@$address" < app.tar.xz

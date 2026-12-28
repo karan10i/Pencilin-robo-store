@@ -120,11 +120,14 @@ install_program() {
   rm -rf "$PROGRAM/new"
   mkdir "$PROGRAM/new"
   sed '1,/^__APP__$/d' "$0" | base64 -d | tar -xJ -C "$PROGRAM/new"
-  python3 -m venv "$PROGRAM/venv"
-  "$PROGRAM/venv/bin/pip" install -q --disable-pip-version-check --only-binary :all: \
-    -r "$PROGRAM/new/backend/requirements.txt"
+  python3 -m venv "$PROGRAM/new/venv"
+  "$PROGRAM/new/venv/bin/pip" download -q --disable-pip-version-check --only-binary :all: \
+    -d "$PROGRAM/new/wheels" -r "$PROGRAM/new/backend/requirements.txt"
   # Everything is there: now swap the old version for the new one.
   systemctl stop "$SERVICE" 2>/dev/null || true
+  # Always from scratch: root must not run packages that an automatic deploy has left there.
+  python3 -m venv --clear "$PROGRAM/venv"
+  "$PROGRAM/venv/bin/pip" install -q --disable-pip-version-check --no-index --no-deps "$PROGRAM"/new/wheels/*.whl
   rm -rf "$PROGRAM/backend" "$PROGRAM/pages"
   mv "$PROGRAM/new/backend" "$PROGRAM/new/pages" "$PROGRAM/"
   rm -rf "$PROGRAM/new"
