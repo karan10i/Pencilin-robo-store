@@ -12,7 +12,10 @@ is in docs/roadmap.md.
     cd frontend && npm run check && npm run build            types, then the built pages
     cd frontend && npm run build:demo                        the trial that runs without a backend
     deploy/build.sh                                          makes pikauvent-app.sh, the installer for the server
+    deploy/auto-deploy.sh                                    on the server, once: lets GitHub deploy. See docs/auto-deploy.md
     deploy/pikauvent.sh                                      storage, nginx address, backups and restore on the server
+
+A merge into `main` tests the app and puts it live (`.github/workflows/deploy.yml`, then `deploy/update.sh` on the server).
 
 ## Rules of the owner
 
@@ -56,6 +59,9 @@ Working style
 
 - SFTPGo replaces the target of a move without asking and reads `\` as `/`. `storage/base.py` guards against both.
 - SFTPGo must run with `SFTPGO_COMMON__UPLOAD_MODE=1`, or a cut-off "Replace" loses the old file.
+- A deploy changes only `backend/` and `pages`. A new setting needs a default in `core/config.py`, or a line in
+  `/etc/pikauvent/app.env` on the server before the merge. A change to `deploy/` has to be run on the server by hand.
+- The log of a deploy on GitHub is public. `deploy/update.sh` must never print the app's log, settings or names.
 - One uvicorn worker only: running uploads and login limits are kept in memory.
 - Mock storage and real storage differ. Before a release, run the tests on a real SFTPGo too: see `backend/tests/conftest.py`.
 - Cloudflare refuses requests over 100 MB, so `MAX_UPLOAD_MB` is 95.

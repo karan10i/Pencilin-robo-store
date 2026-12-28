@@ -5,6 +5,7 @@
 - [ ] Resend: add the domain, create an API key, choose the sender address
 - [ ] Cloudflare: the `app` address, SSL mode Full (strict)
 - [ ] Run the installer on the server, then turn on the nightly encrypted backups
+- [ ] Automatic deploys from GitHub: docs/auto-deploy.md
 - [ ] Try it in Safari, Firefox and on a real phone (only Chrome has been tested)
 - [ ] A copy of the backups away from the server, and a copy of the encryption key in a safe place
 
