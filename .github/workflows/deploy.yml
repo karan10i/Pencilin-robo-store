@@ -38,7 +38,7 @@ jobs:
       - name: Install what the tests need
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y -q --no-install-recommends ffmpeg fonts-liberation \
+          sudo apt-get install -y -q --no-install-recommends ffmpeg poppler-utils fonts-liberation \
             libreoffice-writer-nogui libreoffice-calc-nogui libreoffice-impress-nogui
           pip install -q -r backend/requirements-dev.txt
           npm ci --prefix frontend
